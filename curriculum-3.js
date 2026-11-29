@@ -1,4 +1,3 @@
-/* Curriculum part 3: A2 grammar gap-fillers */
 var CURRICULUM = window.CURRICULUM || [];
 window.CURRICULUM = CURRICULUM;
 CURRICULUM.push(

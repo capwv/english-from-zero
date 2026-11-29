@@ -1,4 +1,3 @@
-/* Curriculum part 2 */
 var CURRICULUM = window.CURRICULUM || [];
 window.CURRICULUM = CURRICULUM;
 CURRICULUM.push(
