@@ -196,7 +196,7 @@
       back.textContent = '← كل المستويات';
       back.addEventListener('click', function () {
         document.getElementById('sidebar').classList.remove('open');
-        exitLevel(); showHome();
+        window.location.hash = '';
       });
       nav.appendChild(back);
     }
@@ -211,16 +211,16 @@
       nav.appendChild(head);
       function addItem(l, locked) {
         var sk = SKILL_META[skillOf(l)] || SKILL_META.core;
-        var item = document.createElement('button');
-        item.type = 'button';
+        var item = document.createElement('a');
+        item.href = '#' + l.id;
         item.className = 'nav-item' + (locked ? ' locked' : '');
         item.dataset.id = l.id;
         item.innerHTML = '<span class="check">' + (progress.done[l.id] ? '✓' : '') + '</span>' +
           '<span class="num" title="' + esc(sk.name) + '">' + (locked ? '🔒' : sk.icon) + '</span><span>' + esc(l.nav) + '</span>';
-        item.addEventListener('click', function () {
-          if (locked) { alert('الدرس ده مقفول لحد ما تخلّص القسم اللي قبله 🔒'); return; }
-          openLesson(l.id);
+        item.addEventListener('click', function (e) {
+          if (locked) { e.preventDefault(); alert('الدرس ده مقفول لحد ما تخلّص القسم اللي قبله 🔒'); return; }
           document.getElementById('sidebar').classList.remove('open');
+          if (window.location.hash === '#' + l.id && (!currentLesson || currentLesson.id !== l.id)) openLesson(l.id, true);
         });
         nav.appendChild(item);
       }
@@ -412,11 +412,12 @@
     return !sectionUnlocked(currentLevel, skillOf(l));
   }
 
-  function openLesson(id) {
+  function openLesson(id, fromHash) {
     var lesson = null, idx = -1;
     CURRICULUM.forEach(function (l, i) { if (l.id === id) { lesson = l; idx = i; } });
     if (!lesson) return;
     if (lessonLocked(lesson)) { alert('الدرس ده مقفول لحد ما تخلّص القسم اللي قبله 🔒'); return; }
+    if (!fromHash && window.location.hash !== '#' + encodeURIComponent(id)) window.location.hash = encodeURIComponent(id);
     stopSpeak();
     currentLesson = lesson;
     document.getElementById('lab').hidden = true;
@@ -465,11 +466,11 @@
     }
 
     document.getElementById('prev-btn').addEventListener('click', function () {
-      if (sidx > 0) openLesson(seq[sidx - 1].id);
+      if (sidx > 0) window.location.hash = seq[sidx - 1].id;
     });
     document.getElementById('next-btn').addEventListener('click', function () {
-      if (atEnd && currentLevel) { showHome(); return; }
-      if (!atEnd) openLesson(seq[sidx + 1].id);
+      if (atEnd && currentLevel) { window.location.hash = 'lvl=' + currentLevel; return; }
+      if (!atEnd) window.location.hash = seq[sidx + 1].id;
     });
 
     document.querySelectorAll('.nav-item').forEach(function (n) {
@@ -588,9 +589,9 @@
     document.getElementById('sidebar').classList.toggle('open');
   });
 
-  document.getElementById('lab-link').onclick = () => { stopSpeak(); document.getElementById('hero').style.display = 'none'; document.getElementById('lesson').style.display = 'none'; document.getElementById('lab').hidden = false; document.getElementById('sidebar').classList.remove('open'); if (window.LAB_FOCUS) window.LAB_FOCUS(); };
-  document.getElementById('home-link').onclick = () => { stopSpeak(); showHome(); };
-  document.getElementById('start-btn').onclick = () => { openLesson(firstUndone(CURRICULUM).id); };
+  document.getElementById('lab-link').onclick = () => { location.hash = 'lab'; };
+  document.getElementById('home-link').onclick = () => { location.hash = ''; };
+  document.getElementById('start-btn').onclick = () => { location.hash = firstUndone(CURRICULUM).id; };
 
   (function fillStats() {
     var q = 0;
@@ -616,18 +617,18 @@
     refreshProgressUI();
   }
 
-  function enterLevel(lvid) {
+  function enterLevel(lvid, fromHash) {
     var lv = LEVELS.filter(function (x) { return x.id === lvid; })[0];
     if (!lv || !lessonsOfLevel(lvid).length) return;
+    if (!fromHash && window.location.hash !== '#lvl=' + lvid) window.location.hash = 'lvl=' + lvid;
     currentLevel = lvid;
-    try { history.replaceState(null, '', '#lvl=' + lvid); } catch (e) {}
     buildNav();
     if (document.getElementById('hero').style.display !== 'none' || true) showHome();
   }
 
-  function exitLevel() {
+  function exitLevel(fromHash) {
+    if (!fromHash && window.location.hash) window.location.hash = '';
     currentLevel = null;
-    try { history.replaceState(null, '', location.pathname); } catch (e) {}
     buildNav();
   }
 
@@ -711,13 +712,32 @@
   var _renderLevels = renderLevels;
   renderLevels = renderLevelsWrapper;
 
-  document.getElementById('level-back').addEventListener('click', function () { exitLevel(); showHome(); });
+  function routeFromHash() {
+    var hash = window.location.hash || '';
+    var levelMatch = hash.match(/^#lvl=(A1|A2|B1|B2|C1|C2)$/);
+    if (levelMatch) { enterLevel(levelMatch[1], true); return; }
+    if (hash === '#lab') {
+      document.getElementById('hero').style.display = 'none';
+      document.getElementById('lesson').style.display = 'none';
+      document.getElementById('lab').hidden = false;
+      document.getElementById('sidebar').classList.remove('open');
+      stopSpeak();
+      if (window.LAB_FOCUS) window.LAB_FOCUS();
+      window.scrollTo(0, 0);
+      return;
+    }
+    var id = decodeURIComponent(hash.slice(1));
+    var match = CURRICULUM.some(function (lesson) { return lesson.id === id; });
+    if (match) { openLesson(id, true); return; }
+    exitLevel(true);
+    showHome();
+  }
+
+  document.getElementById('level-back').addEventListener('click', function () { window.location.hash = ''; });
 
   buildNav();
   renderLevels();
   refreshProgressUI();
-  (function () {
-    var m = (location.hash || '').match(/^#lvl=(A1|A2|B1|B2|C1|C2)$/);
-    if (m) enterLevel(m[1]);
-  })();
+  window.addEventListener('hashchange', routeFromHash);
+  routeFromHash();
 })();
