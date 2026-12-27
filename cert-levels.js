@@ -102,7 +102,7 @@
   function open(level) {
     if (level === 'B1') { var _p0 = null; try { _p0 = JSON.parse(get('iua-stage-pass-' + slug + '-b1') || 'null'); } catch (e) {} if (!_p0) { if (window.B1_TEST) { window.B1_TEST.open(); return; } } }
     cur = level;
-    document.getElementById('lvl-title').textContent = '🎓 مبروك! خلصت المرحلة الأولى';
+    document.getElementById('lvl-title').textContent = '🎓 مبروك! خلصت المرحلة ' + stage();
     ov.style.display = 'flex'; document.documentElement.style.overflow = 'hidden';
     var i = document.getElementById('lvl-name'); i.value = accountName() || get(KN) || '';
     var go = function () { render(); };
