@@ -302,7 +302,7 @@
       else if (b.type === 'list') {
         html += '<ul>' + b.items.map(function (i) { return '<li>' + renderInline(i) + '</li>'; }).join('') + '</ul>';
       } else if (b.type === 'table') {
-        html += '<div class="tbl"><table class="demo' + (b.ltr ? ' ltr' : '') + '"><tr>' + b.head.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr>' +
+        html += '<div class="tbl"><table class="demo' + (b.ltr ? ' ltr' : '') + '">' + ((b.head && b.head.length) ? ('<tr>' + b.head.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr>') : '') +
           b.rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') +
           '</table></div>';
       } else if (b.type === 'dialogue') {
