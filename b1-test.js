@@ -229,7 +229,8 @@
       var done = pr.done || {};
       var b1 = (window.CURRICULUM || []).filter(function (l) { return (l.level || 'A1') === 'B1'; });
       var all = b1.length && b1.every(function (l) { return done[l.id]; });
-      fab.style.display = all ? 'block' : 'none';
+      var pass = null; try { pass = JSON.parse(localStorage.getItem(PASS_KEY) || 'null'); } catch (e) {}
+      fab.style.display = (all && !pass) ? 'block' : 'none';
     } catch (e) { fab.style.display = 'none'; }
   }
   setInterval(refresh, 2000); refresh();

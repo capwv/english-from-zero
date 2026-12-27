@@ -69,7 +69,7 @@
     c.fillStyle = '#7dd3fc'; c.fillText(course(), W / 2, 725);
     c.fillStyle = '#e2e8f0'; c.font = '400 28px Cairo,sans-serif'; c.direction = 'rtl'; c.fillText(gated ? ('اجتاز اختبار المرحلة ' + stage() + ' بنجاح، وأتمّ جميع دروسها وتمارينها') : ('أتمّ جميع دروس وتمارين المرحلة ' + stage()), W / 2, 785); c.direction = 'ltr';
     try{ var _all=(window.CURRICULUM||[]); var _n=_all.length; var _s=_all.filter(function(l){return (l.level||'A1')===cur;}).length; c.fillStyle = '#9fb0c9'; c.font = '400 22px Cairo,sans-serif'; c.fillText(_n ? ('\u062f\u0631\u0648\u0633 \u0627\u0644\u0645\u0631\u062d\u0644\u0629: ' + _s + ' \u0645\u0646 ' + _n + ' \u00b7 \u062a\u0645\u0627\u0631\u064a\u0646 \u0645\u062d\u0644\u0648\u0644\u0629 \u00b7 \u0645\u0634\u0631\u0648\u0639 \u062e\u062a\u0627\u0645\u064a') : '', W / 2, 828); }catch(e){}
-    try{ if(gated){ c.fillStyle='#7dd3fc'; c.font='700 24px Cairo,sans-serif'; c.fillText('النتيجة: ' + _pass.score + '\u066a · ' + _pass.correct + ' من ' + _pass.total + ' سؤال · النجاح ٧٠\u066a', W / 2, 868); } }catch(e){}
+    try{ if(gated){ c.fillStyle='#7dd3fc'; c.font='700 24px Cairo,sans-serif'; c.fillText('النتيجة: ' + ar(_pass.score) + '\u066a · ' + ar(_pass.correct) + ' من ' + ar(_pass.total) + ' سؤال · النجاح ٧٠\u066a', W / 2, 868); } }catch(e){}
     c.save(); c.shadowColor = 'rgba(96,165,250,.55)'; c.shadowBlur = 50; c.beginPath(); c.arc(235, 856, 85, 0, 7); c.fillStyle = '#10172a'; c.fill(); c.restore();
     c.strokeStyle = '#60a5fa'; c.lineWidth = 3; c.beginPath(); c.arc(235, 856, 85, 0, 7); c.stroke(); c.strokeStyle = 'rgba(125,211,252,.5)'; c.lineWidth = 1; c.beginPath(); c.arc(235, 856, 74, 0, 7); c.stroke();
     c.fillStyle = '#34d399'; c.font = '700 64px Cairo,sans-serif'; c.fillText('\u2713', 235, 878); if (gated) { c.fillStyle = '#34d399'; c.font = '700 18px Cairo,sans-serif'; c.fillText('PASS · ناجح', 235, 975); } c.fillStyle = '#93c5fd'; c.font = '400 16px Cairo,sans-serif'; if ('letterSpacing' in c) c.letterSpacing = '2px'; c.fillText(site.replace('https://', ''), W / 2, 985); if ('letterSpacing' in c) c.letterSpacing = '0px';
@@ -119,12 +119,18 @@
     fab.onclick = function () { if (cur) open(cur); };
   }
 
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
   function check() {
     var st = window.IUA_LEVELS_STATE; if (!st) return;
     var best = null;
     st.levels.forEach(function (lv) { var p = st.progress(lv); if (p.total > 0 && p.done === p.total) best = lv; });
-    if (best) { cur = best; fab.textContent = '🎓 شهادة إتمام المرحلة ' + stage() + ' جاهزة'; fab.style.display = 'flex'; }
-    else fab.style.display = 'none';
+    if (!best) { fab.style.display = 'none'; return; }
+    cur = best;
+    var passed = false;
+    try { passed = !!JSON.parse(localStorage.getItem('iua-stage-pass-' + slug + '-' + best.id.toLowerCase()) || 'null'); } catch (e) {}
+    if (best.id === 'B1' && !passed) { fab.style.display = 'none'; return; }
+    fab.textContent = passed ? '🎓 شهادتك جاهزة' : ('🎓 شهادة إتمام المرحلة ' + stage() + ' جاهزة');
+    fab.style.display = 'flex';
   }
   function mount() {
     document.body.appendChild(fab); document.body.appendChild(ov); bind(); check();
