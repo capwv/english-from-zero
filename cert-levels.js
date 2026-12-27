@@ -102,7 +102,14 @@
   function shut() { ov.style.display = 'none'; document.documentElement.style.overflow = ''; }
   function accountName() { try { var a = JSON.parse(get('iua-acct') || 'null'), u = a && a.user; return u ? String(u.name || u.username || '').trim() : ''; } catch (e) { return ''; } }
   function open(level) {
-    if (level === 'B1') { var _p0 = null; try { _p0 = JSON.parse(get('iua-stage-pass-' + slug + '-b1') || 'null'); } catch (e) {} if (!_p0) { if (window.B1_TEST) { window.B1_TEST.open(); return; } } }
+    var gated = (window.IUA_GATED || ['B1']);
+    if (gated.indexOf(level) > -1) {
+      var _p0 = null; try { _p0 = JSON.parse(get('iua-stage-pass-' + slug + '-' + String(level).toLowerCase()) || 'null'); } catch (e) {}
+      if (!_p0) {
+        if (level === 'B1' && window.B1_TEST) { window.B1_TEST.open(); return; }
+        if (level === 'A1' && window.IUA_STAGE_TEST) { window.IUA_STAGE_TEST.open(); return; }
+      }
+    }
     cur = level;
     document.getElementById('lvl-title').textContent = '🎓 مبروك! خلصت المرحلة ' + stage();
     ov.style.display = 'flex'; document.documentElement.style.overflow = 'hidden';
@@ -130,7 +137,7 @@
     var code = String(best);
     var passed = false;
     try { passed = !!JSON.parse(localStorage.getItem('iua-stage-pass-' + slug + '-' + code.toLowerCase()) || 'null'); } catch (e) {}
-    if (code === 'B1' && !passed) { fab.style.display = 'none'; return; }
+    if ((window.IUA_GATED || ['B1']).indexOf(code) > -1 && !passed) { fab.style.display = 'none'; return; }
     fab.textContent = passed ? '🎓 شهادتك جاهزة' : ('🎓 شهادة إتمام المرحلة ' + stage() + ' جاهزة');
     fab.style.display = 'flex';
   }
