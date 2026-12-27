@@ -27,7 +27,15 @@
       { q: 'This is the client ___ complained about the delay.', o: ['which', 'who', 'whose', 'whom'], a: 1, e: 'who للفاعل العاقل.' },
       { q: 'If it ___ for the traffic, I would arrive by nine.', o: ['is not', 'was not', 'were not', 'would not be'], a: 2, e: 'If it were not for = لولا.' },
       { q: 'By the time we arrived, the meeting ___.', o: ['starts', 'has started', 'had started', 'would start'], a: 2, e: 'حدث قبل حدث ماضي: had + التصريف التالت.' },
-      { q: 'You ___ not smoke in the meeting room.', o: ['must', 'should', 'would', 'could'], a: 0, e: 'must not = ممنوع، should not = مش منصوح.' }
+      { q: 'You ___ not smoke in the meeting room.', o: ['must', 'should', 'would', 'could'], a: 0, e: 'must not = ممنوع، should not = مش منصوح.' },
+      { q: 'I ___ smoke, but I quit two years ago.', o: ['use to', 'am used to', 'used to', 'was used'], a: 2, e: 'عادة قديمة انتهت: used to + المصدر. و«am used to» معناها متعوّد دلوقتي.' },
+      { q: 'After a month in Cairo, I am used to ___ up at six.', o: ['get', 'getting', 'to get', 'got'], a: 1, e: 'be used to + ing = متعوّد على حاجة، مش عادة قديمة.' },
+      { q: 'It was ___ a long meeting that we missed lunch.', o: ['so', 'too', 'such', 'very'], a: 2, e: 'such + اسم (a long meeting)، وso + صفة من غير اسم.' },
+      { q: 'She sent the file early ___ the team could check it before the call.', o: ['because', 'so that', 'although', 'unless'], a: 1, e: 'so that + جملة = عشان/لكي يحصل حاجة.' },
+      { q: 'The new system is ___ than the old one.', o: ['more fast', 'the fastest', 'as fast', 'much faster'], a: 3, e: 'much + comparative للتأكيد: much faster. وmore fast مش صح.' },
+      { q: 'We decided ___ the meeting until Monday.', o: ['postponing', 'to postpone', 'postpone', 'postponed'], a: 1, e: 'decide + to + المصدر.' },
+      { q: 'I ___ on this report since nine this morning.', o: ['work', 'am working', 'have been working', 'worked'], a: 2, e: 'since + نقطة زمنية مع المضارع التام المستمر: have been working.' },
+      { q: '___ the delay, we met the deadline.', o: ['Although', 'However', 'Despite', 'Because of'], a: 2, e: 'Despite + اسم (the delay). Although بتحتاج جملة كاملة بعدها.' },
     ],
     vocab: [
       { q: 'I want to ___ this job.', o: ['apply for', 'apply to', 'apply on', 'apply with'], a: 0, e: 'apply for a job.' },
@@ -41,46 +49,51 @@
       { q: 'Please keep me in the ___.', o: ['loop', 'circle', 'round', 'line'], a: 0, e: 'keep someone in the loop.' },
       { q: 'The delay came ___ the printing supplier.', o: ['of', 'from', 'by', 'in'], a: 1, e: 'come from = مصدره.' },
       { q: 'We need a ___ cost before the meeting.', o: ['revise', 'revised', 'revising', 'revision'], a: 1, e: 'revised cost = التكلفة المعدلة.' },
-      { q: '«بشرط إن» بالإنجليزي:', o: ['provided that', 'in case that', 'as long', 'unless that'], a: 0, e: 'provided that = بشرط إن.' }
+      { q: '«بشرط إن» بالإنجليزي:', o: ['provided that', 'in case that', 'as long', 'unless that'], a: 0, e: 'provided that = بشرط إن.' },
+      { q: 'We send the ___ before payment, and the receipt after it.', o: ['receipt', 'salary', 'invoice', 'contract'], a: 2, e: 'invoice = فاتورة بتتبعت قبل الدفع، والreceipt بعد الدفع.' },
+      { q: 'She is ___ the Cairo office.', o: ['in charge for', 'in charge of', 'charged with', 'responsible to'], a: 1, e: 'in charge of = مسؤول عن.' },
+      { q: 'I will ___ the complaint and call you back today.', o: ['look after', 'look for', 'look into', 'look up'], a: 2, e: 'look into = يفحص أو يحقق في موضوع.' },
+      { q: 'We need to ___ the printing problem before Friday.', o: ['sort in', 'sort out', 'set out', 'work out of'], a: 1, e: 'sort out = يحل المشكلة ويرتبها.' },
+      { q: 'We ___ paper on Friday, so the printing stopped.', o: ['ran into', 'ran over', 'ran out of', 'ran after'], a: 2, e: 'run out of = الورق خلص.' },
+      { q: 'Who will ___ the account when Sara leaves?', o: ['take off', 'take up', 'take over', 'take after'], a: 2, e: 'take over = يتولى المسؤولية من حد تاني.' },
+      { q: 'I am writing ___ the finance team to confirm the figures.', o: ['in behalf of', 'on behalf from', 'for behalf of', 'on behalf of'], a: 3, e: 'on behalf of = بالنيابة عن.' },
+      { q: 'Please ___ the meeting on Thursday at ten.', o: ['assist', 'attend', 'attend to', 'present'], a: 1, e: 'attend a meeting = يحضر اجتماع. assist = يساعد، وattend to = يهتم بحاجة.' },
     ],
-    reading: [
-      { q: 'The writer says he would not recommend the shop but would recommend ___.', o: ['the salary', 'the experience of being responsible', 'the owner', 'the machines'], a: 1, e: 'الكاتب بيفصل بين المكان والتجربة.' },
-      { q: 'What did the writer start to see after six weeks?', o: ['A set of orders', 'A system with four connected parts', 'A better salary', 'A new manager'], a: 1, e: 'the shop as a system.' },
-      { q: 'Why is the writer suspicious of internships where you only watch?', o: ['They are unpaid', 'They teach what good work looks like, not your own work under pressure', 'They are in big companies', 'They take too long'], a: 1, e: 'النص بيقولها صريحة.' },
-      { q: 'What condition does he set for the small-company internship?', o: ['It must be paid', 'Someone must be willing to correct you', 'It must be short', 'It must be famous'], a: 1, e: 'provided that someone is willing to correct you.' },
-      { q: 'According to the text, what should you do first with an angry customer?', o: ['Explain the reasons', 'Say what you know and what you do not know, then give a time', 'Apologise and hang up', 'Transfer the call'], a: 1, e: 'The other thing that shop taught me…' },
-      { q: '«Most people calm down when they hear a time.» This suggests that ___.', o: ['people like numbers', 'a clear time reduces anger', 'customers are always right', 'explanations do not matter'], a: 1, e: 'استنتاج من الجملة، مش معنى كلمة.' },
-      { q: 'The structure of the text is best described as ___.', o: ['a list of tips', 'a balanced argument about an experience', 'a news report', 'a complaint letter'], a: 1, e: 'بيعترف بالسلبيات وبعدين الفايدة.' },
-      { q: '«A task without feedback is just stress» means ___.', o: ['tasks are stressful', 'work without correction teaches nothing', 'feedback is optional', 'stress is useful'], a: 1, e: 'استنتاج من السياق.' },
-      { q: 'What did the writer learn because he had to call customers?', o: ['How to print posters', 'How the four parts of a job connect', 'How to sell', 'How to manage a shop'], a: 1, e: 'I learned it because I was the one who had to call the customer.' },
-      { q: 'The writer describes the owner as someone who ___.', o: ['paid well', 'promised things the machines could not do', 'taught him printing', 'worked short hours'], a: 1, e: 'النص قالها صريحة.' },
-      { q: 'The tone of the text is ___.', o: ['angry', 'reflective and balanced', 'official', 'humorous'], a: 1, e: 'نبرة تأملية متوازنة.' },
-      { q: 'Which sentence best states the main idea?', o: ['Small jobs are always better.', 'Being responsible for something real teaches what watching cannot.', 'Internships are useless.', 'Famous companies are bad places to learn.'], a: 1, e: 'الفكرة الأساسية.' }
-    ],
-    listening: [
-      { q: 'In the client call, the delivery moved from the 10th to ___.', o: ['the 14th', 'the 18th', 'the 9th', 'the 20th'], a: 1, e: 'الجدول الجديد قال ١٨.' },
-      { q: 'The delay was caused by ___.', o: ['the printing supplier', 'the finance team', 'the client', 'a payment problem'], a: 0, e: 'Karim قال إن المورد حرّك السلوت.' },
-      { q: 'Karim suggested printing ___ units locally.', o: ['100', '200', '500', 'all'], a: 1, e: 'first two hundred units.' },
-      { q: 'The local printing costs about ___ more.', o: ['5%', '8%', '10%', '15%'], a: 1, e: 'eight per cent more.' },
-      { q: 'Nadia needs the revised cost by ___.', o: ['tomorrow morning', 'five today', 'Thursday', 'the 14th'], a: 1, e: 'before five today.' },
-      { q: 'What did Nadia ask Karim to change about how he reports?', o: ['Call every day', 'Tell her the day he knows, not the day he has a solution', 'Email her manager', 'Change the supplier'], a: 1, e: 'الجملة الأخيرة في المكالمة.' },
-      { q: 'When will Karim call to confirm?', o: ['Monday', 'Wednesday', 'Thursday', 'Friday'], a: 2, e: 'I will call you on Thursday.' },
-      { q: '«I should have told you» means ___.', o: ['I must tell you now', 'I was supposed to tell you earlier', 'I will tell you later', 'I will not tell you'], a: 1, e: 'ندم على حاجة ما اتعملتش.' }
-    ]
   };
 
   var PLAN = { grammar: 15, vocab: 10, reading: 10, listening: 5 };
+  var READ = (window.B1_READ || { passages: {}, items: [] });
+  var LISTEN = ((window.B1_LISTEN || { items: [] }).items || []);
+  var LAST = 'iua-stage-lastpaper-' + slug + '-b1';
 
-  function pick(arr, n) {
-    var copy = arr.slice(), out = [];
-    while (out.length < n && copy.length) out.push(copy.splice(Math.floor(Math.random() * copy.length), 1)[0]);
-    return out;
+  function shuffle(a) { var c = a.slice(), i, j, t; for (i = c.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = c[i]; c[i] = c[j]; c[j] = t; } return c; }
+  function lastPaper() { try { return JSON.parse(localStorage.getItem(LAST) || 'null') || { stems: [], passages: [] }; } catch (e) { return { stems: [], passages: [] }; } }
+  function savePaper(stems, passages) { try { localStorage.setItem(LAST, JSON.stringify({ stems: stems, passages: passages })); } catch (e) {} }
+  function pickFresh(arr, n, usedStems) {
+    var fresh = arr.filter(function (q) { return usedStems.indexOf(q.q) < 0; });
+    var old = arr.filter(function (q) { return usedStems.indexOf(q.q) >= 0; });
+    return shuffle(fresh).concat(shuffle(old)).slice(0, n);
   }
+  function pickPassages(n, usedP) {
+    var keys = Object.keys(READ.passages || {});
+    var fresh = keys.filter(function (k) { return usedP.indexOf(k) < 0; });
+    var old = keys.filter(function (k) { return usedP.indexOf(k) >= 0; });
+    return shuffle(fresh).concat(shuffle(old)).slice(0, n);
+  }
+
   function buildTest() {
-    var items = [];
-    Object.keys(PLAN).forEach(function (sec) {
-      pick(BANK[sec], Math.min(PLAN[sec], BANK[sec].length)).forEach(function (q) { items.push({ sec: sec, q: q }); });
+    var lp = lastPaper(), used = lp.stems || [], usedP = lp.passages || [];
+    var items = [], stems = [];
+    function shuffled(q) { var idx = q.o.map(function (_, k) { return k; }); idx = shuffle(idx); return { q: q.q, o: idx.map(function (k) { return q.o[k]; }), a: idx.indexOf(q.a), e: q.e, clip: q.clip, script: q.script }; }
+    function add(sec, q, extra) { var it = { sec: sec, q: shuffled(q) }; if (extra) { for (var k in extra) it[k] = extra[k]; } items.push(it); stems.push(q.q); }
+    pickFresh(BANK.grammar, Math.min(PLAN.grammar, BANK.grammar.length), used).forEach(function (q) { add('grammar', q); });
+    pickFresh(BANK.vocab, Math.min(PLAN.vocab, BANK.vocab.length), used).forEach(function (q) { add('vocab', q); });
+    pickPassages(2, usedP).forEach(function (pk) {
+      var pool = READ.items.filter(function (it) { return it.p === pk; });
+      shuffle(pool).slice(0, 5).forEach(function (q) { add('reading', q, { p: pk }); });
     });
+    pickFresh(LISTEN, Math.min(PLAN.listening, LISTEN.length), used).forEach(function (q) { add('listening', q); });
+    savePaper(stems, Object.keys(READ.passages || {}).filter(function (k) { return items.some(function (i) { return i.p === k; }); }));
     return items;
   }
 
@@ -91,6 +104,11 @@
     '.b1t-q{border-top:1px solid #1d2a41;padding:12px 0}.b1t-q b{display:block;margin-bottom:8px;line-height:1.8;direction:ltr;text-align:left;unicode-bidi:plaintext}' +
     '#b1t-box .b1t-o{display:block;margin:4px 0;padding:8px 10px;border:1px solid #24334d;border-radius:10px;cursor:pointer;font-size:.95rem;direction:ltr;text-align:left}' +
     '.b1t-o input{margin-inline-end:8px}.b1t-o.sel{border-color:#3b82f6;background:rgba(59,130,246,.10)}' +
+    '.b1t-pass{background:#0a1120;border:1px solid #2b3d5c;border-radius:12px;padding:14px;margin:14px 0 6px}' +
+    '.b1t-pass h4{margin:0 0 8px;font-size:1rem;color:#93c5fd}.b1t-pass p{margin:0;direction:ltr;text-align:left;line-height:1.85;font-size:.95rem;color:#dbe4f3}' +
+    '.b1t-play{margin:6px 0 2px;padding:9px 14px;border:1px solid #3b82f6;border-radius:10px;background:#132444;color:#dbeafe;font:700 14px Cairo,sans-serif;cursor:pointer}' +
+    '.b1t-script{margin-top:16px;padding:12px;border:1px dashed #2b3d5c;border-radius:12px;color:#c7d2e5;font-size:.9rem}' +
+    '.b1t-script div{margin:6px 0;direction:ltr;text-align:left}' +
     '#b1t-send{margin-top:14px;padding:12px 20px;border:0;border-radius:12px;background:linear-gradient(135deg,#2563eb,#7c5cff);color:#fff;font:700 15px Cairo,sans-serif;cursor:pointer}' +
     '#b1t-res{margin-top:12px;font-weight:700}#b1t-x{float:left;background:none;border:0;color:#9aa7c2;font-size:1.3rem;cursor:pointer}' +
     '#b1t-fab{position:fixed;inset-inline-start:18px;bottom:130px;z-index:9997;padding:12px 18px;border:1px solid #60a5fa;border-radius:14px;background:linear-gradient(135deg,#1d4ed8,#3b82f6);color:#fff;font:700 15px Cairo,sans-serif;cursor:pointer;display:none}';
@@ -101,7 +119,7 @@
   ov.id = 'b1t-ov';
   ov.innerHTML = '<div id="b1t-box"><button id="b1t-x" type="button" aria-label="إغلاق">✕</button>' +
     '<h3>امتحان المرحلة الثالثة (B1)</h3>' +
-    '<div class="b1t-sub">٤٠ سؤال من بنك الأسئلة · النجاح ٧٠٪ · المحاولة بتاخد أسئلة مختلفة في كل مرة</div>' +
+    '<div class="b1t-sub">٤٠ سؤال · نصّين للقراءة ومقاطع استماع · النجاح ٧٠٪ · كل محاولة بنصوص وأسئلة مختلفة</div>' +
     '<div id="b1t-qs"></div><button id="b1t-send" type="button">سلّم الامتحان</button><div id="b1t-res"></div></div>';
   document.body.appendChild(ov);
 
@@ -109,25 +127,64 @@
   fab.id = 'b1t-fab'; fab.type = 'button'; fab.textContent = '📝 امتحان المرحلة الثالثة';
   document.body.appendChild(fab);
 
-  var current = null, answers = {};
+  var current = null, answers = {}, submitted = false;
+
+  function playClip(btn) {
+    var clip = btn.getAttribute('data-clip'), script = btn.getAttribute('data-script');
+    btn.textContent = '🔊 بيشتغل…';
+    var done = function () { btn.textContent = '🔊 اسمع المقطع'; };
+    var say = function () {
+      try {
+        if (!('speechSynthesis' in window)) { done(); return; }
+        speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(script);
+        u.lang = 'en-US'; u.rate = .95;
+        u.onend = done; u.onerror = done;
+        speechSynthesis.speak(u);
+      } catch (e) { done(); }
+    };
+    try {
+      var a = new Audio(clip);
+      a.onerror = say;
+      a.onended = done;
+      var p = a.play();
+      if (p && p.catch) p.catch(say);
+    } catch (e) { say(); }
+  }
+
   function openTest() {
-    current = buildTest(); answers = {};
-    var host = document.getElementById('b1t-qs');
-    host.innerHTML = current.map(function (item, i) {
+    current = buildTest(); answers = {}; submitted = false;
+    var host = document.getElementById('b1t-qs'), html = '', lastP = null, listenCard = false;
+    current.forEach(function (item, i) {
       var q = item.q;
-      return '<div class="b1t-q"><b dir="ltr">' + (i + 1) + '. ' + esc(q.q) + '</b>' +
-        q.o.map(function (opt, k) {
-          return '<label class="b1t-o" dir="ltr" data-i="' + i + '" data-k="' + k + '"><input type="radio" name="q' + i + '" value="' + k + '">' + esc(opt) + '</label>';
-        }).join('') + '</div>';
-    }).join('');
+      if (item.sec === 'reading' && item.p !== lastP) {
+        lastP = item.p;
+        var ps = READ.passages[item.p] || {};
+        html += '<div class="b1t-pass"><h4>' + esc(ps.title || 'Reading') + '</h4><p>' + esc(ps.text || '') + '</p></div>';
+      }
+      if (item.sec === 'listening' && !listenCard) {
+        listenCard = true;
+        html += '<div class="b1t-pass"><h4>Listening — اسمع كل مقطع مرة أو مرتين</h4><p>كل سؤال ليه مقطع قصير خاص بيه. اسمعه الأول من غير ما تقرا، وبعدين اختار. نص المقاطع بيظهر بعد ما تسلّم الامتحان بس.</p></div>';
+      }
+      html += '<div class="b1t-q"><b dir="ltr">' + (i + 1) + '. ' + esc(q.q) + '</b>';
+      if (item.sec === 'listening') {
+        html += '<button type="button" class="b1t-play" data-clip="' + esc(q.clip || '') + '" data-script="' + esc(q.script || '') + '">🔊 اسمع المقطع</button>';
+      }
+      html += q.o.map(function (opt, k) {
+        return '<label class="b1t-o" dir="ltr" data-i="' + i + '" data-k="' + k + '"><input type="radio" name="q' + i + '" value="' + k + '">' + esc(opt) + '</label>';
+      }).join('') + '</div>';
+    });
+    host.innerHTML = html;
     host.querySelectorAll('.b1t-o').forEach(function (el) {
       el.addEventListener('click', function () {
+        if (submitted) return;
         var i = el.getAttribute('data-i');
         host.querySelectorAll('.b1t-o[data-i="' + i + '"]').forEach(function (x) { x.classList.remove('sel'); });
         el.classList.add('sel');
         answers[i] = +el.getAttribute('data-k');
       });
     });
+    host.querySelectorAll('.b1t-play').forEach(function (b) { b.addEventListener('click', function () { playClip(b); }); });
     document.getElementById('b1t-res').textContent = '';
     ov.style.display = 'flex';
     document.documentElement.style.overflow = 'hidden';
@@ -139,6 +196,7 @@
     current.forEach(function (item, i) { if (answers[i] === item.q.a) correct++; });
     var pct = Math.round(correct / current.length * 100);
     var passed = pct >= 70;
+    submitted = true;
     var res = document.getElementById('b1t-res');
     if (passed) {
       var rec = { score: pct, correct: correct, total: current.length, date: new Date().toISOString().slice(0, 10) };
@@ -147,15 +205,24 @@
       res.textContent = 'نجحت: ' + pct + '٪ (' + correct + ' من ' + current.length + '). الشهادة اتفتحت، والنتيجة هتظهر عليها.';
     } else {
       res.style.color = '#f87171';
-      res.textContent = 'النتيجة ' + pct + '٪ (' + correct + ' من ' + current.length + '). النجاح ٧٠٪ — راجع الدروس وحاول تاني؛ الأسئلة هتتغير.';
+      res.textContent = 'النتيجة ' + pct + '٪ (' + correct + ' من ' + current.length + '). النجاح ٧٠٪ — راجع الدروس وحاول تاني؛ الأسئلة والنصوص هتتغير.';
     }
+    var lis = current.filter(function (it) { return it.sec === 'listening'; });
+    if (lis.length) {
+      var box = document.createElement('div');
+      box.className = 'b1t-script';
+      box.innerHTML = '<b>نص مقاطع الاستماع (بيظهر بعد التسليم بس)</b>' + lis.map(function (it) {
+        return '<div>' + esc(it.q.script || '') + '</div>';
+      }).join('');
+      document.getElementById('b1t-box').appendChild(box);
+    }
+    if (submitted) { try { speechSynthesis.cancel(); } catch (e) {} }
   }
 
   document.getElementById('b1t-send').addEventListener('click', submit);
   document.getElementById('b1t-x').addEventListener('click', function () { ov.style.display = 'none'; document.documentElement.style.overflow = ''; });
   fab.addEventListener('click', openTest);
 
-  // show the button when the B1 stage is fully done
   function refresh() {
     try {
       var pr = JSON.parse(localStorage.getItem('english-zero-progress-v1') || '{}');
@@ -166,5 +233,5 @@
     } catch (e) { fab.style.display = 'none'; }
   }
   setInterval(refresh, 2000); refresh();
-  window.B1_TEST = { open: openTest, bank: BANK, passKey: PASS_KEY };
+  window.B1_TEST = { open: openTest, build: buildTest, bank: BANK, read: READ, listen: LISTEN, passKey: PASS_KEY };
 })();
