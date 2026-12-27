@@ -183,7 +183,7 @@
     submitted = true;
     var res = document.getElementById('st-res');
     if (passed) {
-      var rec = { score: pct, correct: correct, total: current.length, date: new Date().toISOString().slice(0, 10) };
+      var rec = { score: pct, correct: correct, total: current.length, date: new Date().toISOString().slice(0, 10), at: Date.now() };
       if (wr) rec.writing = wr.pct;
       try { localStorage.setItem(PASS_KEY, JSON.stringify(rec)); } catch (e) {}
       try { document.dispatchEvent(new Event('iua:progress')); } catch (e) {}

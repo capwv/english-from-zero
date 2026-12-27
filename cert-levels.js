@@ -128,15 +128,35 @@
   }
 
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  function passOf(lv) {
+    try { return JSON.parse(get('iua-stage-pass-' + slug + '-' + String(lv).toLowerCase()) || 'null'); } catch (e) { return null; }
+  }
+  function passTime(rec) {
+    if (!rec) return 0;
+    if (rec.at) return +rec.at;
+    var t = rec.date ? Date.parse(rec.date + 'T00:00:00') : 0;
+    return isNaN(t) ? 0 : t;
+  }
   function check() {
     var st = window.IUA_LEVELS_STATE; if (!st) return;
-    var best = null;
-    st.levels.forEach(function (lv) { var p = st.progress(lv); if (p.total > 0 && p.done === p.total) best = lv; });
-    if (!best) { fab.style.display = 'none'; return; }
+    var finished = st.levels.filter(function (lv) { var p = st.progress(lv); return p.total > 0 && p.done === p.total; });
+    if (!finished.length) { fab.style.display = 'none'; return; }
+    // A stage the student passed wins over a stage they only finished, and the most recent pass
+    // wins over an older one, so a student who goes back to A1 gets the A1 certificate.
+    var passedStages = finished.filter(function (lv) { return !!passOf(lv); });
+    var best;
+    if (passedStages.length) {
+      best = passedStages.slice().sort(function (a, b) {
+        var d = passTime(passOf(b)) - passTime(passOf(a));
+        if (d) return d;
+        return st.levels.indexOf(b) - st.levels.indexOf(a);
+      })[0];
+    } else {
+      best = finished[finished.length - 1];
+    }
     cur = best;
     var code = String(best);
-    var passed = false;
-    try { passed = !!JSON.parse(localStorage.getItem('iua-stage-pass-' + slug + '-' + code.toLowerCase()) || 'null'); } catch (e) {}
+    var passed = !!passOf(best);
     if ((window.IUA_GATED || ['B1']).indexOf(code) > -1 && !passed) { fab.style.display = 'none'; return; }
     fab.textContent = passed ? '🎓 شهادتك جاهزة' : ('🎓 شهادة إتمام المرحلة ' + stage() + ' جاهزة');
     fab.style.display = 'flex';
