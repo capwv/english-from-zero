@@ -107,6 +107,11 @@
     '.b1t-pass{background:#0a1120;border:1px solid #2b3d5c;border-radius:12px;padding:14px;margin:14px 0 6px}' +
     '.b1t-pass h4{margin:0 0 8px;font-size:1rem;color:#93c5fd}.b1t-pass p{margin:0;direction:ltr;text-align:left;line-height:1.85;font-size:.95rem;color:#dbe4f3}' +
     '.b1t-play{margin:6px 0 2px;padding:9px 14px;border:1px solid #3b82f6;border-radius:10px;background:#132444;color:#dbeafe;font:700 14px Cairo,sans-serif;cursor:pointer}' +
+    '.b1t-write{margin-top:18px;padding:14px;border:1px solid #2b3d5c;border-radius:12px;background:#0a1120}' +
+    '.b1t-write h4{margin:0 0 8px;color:#93c5fd;font-size:1rem}.b1t-brief{color:#dbe4f3;font-size:.95rem;line-height:1.8;margin:0 0 8px}' +
+    '.b1t-crit{color:#9fb0c9;font-size:.85rem;line-height:1.9;margin:0 0 10px;padding-inline-start:18px}' +
+    '#b1t-wtext{width:100%;min-height:190px;padding:12px;border-radius:10px;border:1px solid #2b3d5c;background:#0d1524;color:#e8eefb;font:400 15px Cairo,sans-serif;direction:ltr;text-align:left;line-height:1.7}' +
+    '#b1t-wcount{color:#9aa7c2;font-size:.85rem;margin:6px 0}#b1t-wres{font-size:.9rem;line-height:1.9}' +
     '.b1t-script{margin-top:16px;padding:12px;border:1px dashed #2b3d5c;border-radius:12px;color:#c7d2e5;font-size:.9rem}' +
     '.b1t-script div{margin:6px 0;direction:ltr;text-align:left}' +
     '#b1t-send{margin-top:14px;padding:12px 20px;border:0;border-radius:12px;background:linear-gradient(135deg,#2563eb,#7c5cff);color:#fff;font:700 15px Cairo,sans-serif;cursor:pointer}' +
@@ -119,7 +124,7 @@
   ov.id = 'b1t-ov';
   ov.innerHTML = '<div id="b1t-box"><button id="b1t-x" type="button" aria-label="إغلاق">✕</button>' +
     '<h3>امتحان المرحلة الثالثة (B1)</h3>' +
-    '<div class="b1t-sub">٤٠ سؤال · نصّين للقراءة ومقاطع استماع · النجاح ٧٠٪ · كل محاولة بنصوص وأسئلة مختلفة</div>' +
+    '<div class="b1t-sub">٤٠ سؤال · نصّين للقراءة ومقاطع استماع · مهمة كتابة · للنجاح لازم ٧٠٪ في الاختيار و٦٠٪ في الكتابة · كل محاولة بنصوص وأسئلة مختلفة</div>' +
     '<div id="b1t-qs"></div><button id="b1t-send" type="button">سلّم الامتحان</button><div id="b1t-res"></div></div>';
   document.body.appendChild(ov);
 
@@ -174,7 +179,22 @@
         return '<label class="b1t-o" dir="ltr" data-i="' + i + '" data-k="' + k + '"><input type="radio" name="q' + i + '" value="' + k + '">' + esc(opt) + '</label>';
       }).join('') + '</div>';
     });
+    var WR = window.B1_WRITE || null;
+    if (WR) {
+      html += '<div class="b1t-write"><h4>Writing task — لازم ٦٠٪ على الأقل</h4>' +
+        '<p class="b1t-brief">' + esc(WR.prompt.brief) + '</p>' +
+        '<ol class="b1t-crit">' + WR.prompt.checklist.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' +
+        '<textarea id="b1t-wtext" dir="ltr" placeholder="Dear Mr. Hassan, ..."></textarea>' +
+        '<div id="b1t-wcount">٠ كلمة · الحد المطلوب ٨٠ لـ ١٤٠</div>' +
+        '<div id="b1t-wres"></div></div>';
+    }
     host.innerHTML = html;
+    if (WR) {
+      var ta = document.getElementById('b1t-wtext');
+      ta.addEventListener('input', function () {
+        document.getElementById('b1t-wcount').textContent = WR.words(ta.value) + ' كلمة · الحد المطلوب ٨٠ لـ ١٤٠';
+      });
+    }
     host.querySelectorAll('.b1t-o').forEach(function (el) {
       el.addEventListener('click', function () {
         if (submitted) return;
@@ -195,17 +215,30 @@
     var correct = 0;
     current.forEach(function (item, i) { if (answers[i] === item.q.a) correct++; });
     var pct = Math.round(correct / current.length * 100);
-    var passed = pct >= 70;
+    var WR = window.B1_WRITE || null, wr = null;
+    if (WR) {
+      var ta = document.getElementById('b1t-wtext');
+      wr = WR.score(ta ? ta.value : '');
+      var box = document.getElementById('b1t-wres');
+      if (box) {
+        box.innerHTML = '<b>تقييم الكتابة: ' + wr.pct + '٪ (' + wr.met + ' من ' + wr.total + ' معايير) — تقييم شكلي آلي، مش تصحيح لغوي</b>' +
+          '<ul class="b1t-crit">' + wr.criteria.map(function (c) { return '<li>' + (c.ok ? '✅ ' : '❌ ') + esc(c.name) + (c.note ? ' — ' + esc(c.note) : '') + '</li>'; }).join('') + '</ul>';
+      }
+    }
+    var writingOk = wr ? wr.pct >= 60 : true;
+    var passed = pct >= 70 && writingOk;
     submitted = true;
     var res = document.getElementById('b1t-res');
     if (passed) {
       var rec = { score: pct, correct: correct, total: current.length, date: new Date().toISOString().slice(0, 10) };
+      if (wr) rec.writing = wr.pct;
       try { localStorage.setItem(PASS_KEY, JSON.stringify(rec)); } catch (e) {}
       res.style.color = '#34d399';
-      res.textContent = 'نجحت: ' + pct + '٪ (' + correct + ' من ' + current.length + '). الشهادة اتفتحت، والنتيجة هتظهر عليها.';
+      res.textContent = 'نجحت: ' + pct + '٪ (' + correct + ' من ' + current.length + ')' + (wr ? ' · الكتابة ' + wr.pct + '٪' : '') + '. الشهادة اتفتحت، والنتيجة هتظهر عليها.';
     } else {
       res.style.color = '#f87171';
-      res.textContent = 'النتيجة ' + pct + '٪ (' + correct + ' من ' + current.length + '). النجاح ٧٠٪ — راجع الدروس وحاول تاني؛ الأسئلة والنصوص هتتغير.';
+      res.textContent = 'النتيجة ' + pct + '٪ (' + correct + ' من ' + current.length + ')' + (wr ? ' · الكتابة ' + wr.pct + '٪' : '') + '. ' +
+        (pct < 70 ? 'النجاح ٧٠٪ في الاختيار. ' : '') + (!writingOk ? 'ولازم ٦٠٪ على الأقل في الكتابة. ' : '') + 'راجع وحاول تاني؛ الأسئلة والنصوص هتتغير.';
     }
     var lis = current.filter(function (it) { return it.sec === 'listening'; });
     if (lis.length) {
