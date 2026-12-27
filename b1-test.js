@@ -87,8 +87,8 @@
   css.textContent = '#b1t-ov{position:fixed;inset:0;z-index:9999;background:rgba(6,10,18,.86);display:none;align-items:flex-start;justify-content:center;padding:24px 14px;overflow:auto;direction:rtl;font-family:Cairo,sans-serif}' +
     '#b1t-box{width:min(760px,100%);background:#0d1524;border:1px solid #24334d;border-radius:18px;padding:20px;color:#e8eefb}' +
     '#b1t-box h3{margin:0 0 6px;font-size:1.2rem}#b1t-box .b1t-sub{color:#9aa7c2;font-size:.9rem;margin-bottom:14px}' +
-    '.b1t-q{border-top:1px solid #1d2a41;padding:12px 0}.b1t-q b{display:block;margin-bottom:8px;line-height:1.8}' +
-    '.b1t-o{display:block;margin:4px 0;padding:8px 10px;border:1px solid #24334d;border-radius:10px;cursor:pointer;font-size:.95rem}' +
+    '.b1t-q{border-top:1px solid #1d2a41;padding:12px 0}.b1t-q b{display:block;margin-bottom:8px;line-height:1.8;direction:ltr;text-align:left;unicode-bidi:plaintext}' +
+    '.b1t-o{display:block;margin:4px 0;padding:8px 10px;border:1px solid #24334d;border-radius:10px;cursor:pointer;font-size:.95rem;direction:ltr;text-align:left;unicode-bidi:plaintext}' +
     '.b1t-o input{margin-inline-end:8px}.b1t-o.sel{border-color:#3b82f6;background:rgba(59,130,246,.10)}' +
     '#b1t-send{margin-top:14px;padding:12px 20px;border:0;border-radius:12px;background:linear-gradient(135deg,#2563eb,#7c5cff);color:#fff;font:700 15px Cairo,sans-serif;cursor:pointer}' +
     '#b1t-res{margin-top:12px;font-weight:700}#b1t-x{float:left;background:none;border:0;color:#9aa7c2;font-size:1.3rem;cursor:pointer}' +
@@ -113,9 +113,9 @@
     var host = document.getElementById('b1t-qs');
     host.innerHTML = current.map(function (item, i) {
       var q = item.q;
-      return '<div class="b1t-q"><b>' + (i + 1) + '. ' + esc(q.q) + '</b>' +
+      return '<div class="b1t-q"><b dir="ltr">' + (i + 1) + '. ' + esc(q.q) + '</b>' +
         q.o.map(function (opt, k) {
-          return '<label class="b1t-o" data-i="' + i + '" data-k="' + k + '"><input type="radio" name="q' + i + '" value="' + k + '">' + esc(opt) + '</label>';
+          return '<label class="b1t-o" dir="ltr" data-i="' + i + '" data-k="' + k + '"><input type="radio" name="q' + i + '" value="' + k + '">' + esc(opt) + '</label>';
         }).join('') + '</div>';
     }).join('');
     host.querySelectorAll('.b1t-o').forEach(function (el) {
