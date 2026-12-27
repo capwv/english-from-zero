@@ -186,6 +186,7 @@
       var rec = { score: pct, correct: correct, total: current.length, date: new Date().toISOString().slice(0, 10) };
       if (wr) rec.writing = wr.pct;
       try { localStorage.setItem(PASS_KEY, JSON.stringify(rec)); } catch (e) {}
+      try { document.dispatchEvent(new Event('iua:progress')); } catch (e) {}
       res.style.color = '#34d399';
       res.textContent = 'نجحت: ' + pct + '٪ (' + correct + ' من ' + current.length + ')' + (wr ? ' · الكتابة ' + wr.pct + '٪' : '') + '. الشهادة اتفتحت، والنتيجة هتظهر عليها.';
     } else {
