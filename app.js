@@ -56,6 +56,20 @@
 
   function saveProgress() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (e) {}
+    stampStages();
+  }
+  function stampStages() {
+    try {
+      var slug = (location.pathname.split('/')[1] || '');
+      LEVELS.forEach(function (lv) {
+        var ls = lessonsOfLevel(lv.id);
+        if (!ls.length) return;
+        var all = ls.every(function (l) { return progress.done[l.id]; });
+        if (!all) return;
+        var k = 'iua-stage-done-' + slug + '-' + lv.id.toLowerCase();
+        if (!localStorage.getItem(k)) localStorage.setItem(k, new Date().toISOString().slice(0, 10));
+      });
+    } catch (e) {}
   }
 
   var progress = loadProgress();

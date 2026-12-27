@@ -35,6 +35,8 @@
   function rnd(seed) { var s = seed; return function () { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; }; }
   function hash(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0); }
   function certId(name, date) { var s2 = slug + '-' + cur.toLowerCase(); var a = hash(s2 + '|' + name + '|' + date).toString(36).toUpperCase().padStart(7, '0').slice(-7); var b = hash(date + name + s2).toString(36).toUpperCase().padStart(4, '0').slice(-4); var p = slug.replace('-from-zero', '').replace(/[^a-z]/g, '').slice(0, 3).toUpperCase(); return 'IUA-' + p + '-' + a + b; }
+  function doneStamp() { try { return get('iua-stage-done-' + slug + '-' + cur.toLowerCase()); } catch (e) { return null; } }
+  function passRec() { try { return JSON.parse(get('iua-stage-pass-' + slug + '-' + cur.toLowerCase()) || 'null'); } catch (e) { return null; } }
   function dateStr() { var d = get(KD()); if (!d) { var n = new Date(), z = function (x) { return (x < 10 ? '0' : '') + x; }; d = n.getFullYear() + '-' + z(n.getMonth() + 1) + '-' + z(n.getDate()); set(KD(), d); } return d; }
   function pretty(d) { var m = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], p = d.split('-'); return +p[2] + ' ' + m[+p[1] - 1] + ' ' + p[0]; }
   function glow(c, x, y, r, col) { var g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, 1600, 1131); }
@@ -66,14 +68,15 @@
     c.fillStyle = '#7dd3fc'; c.fillText(course(), W / 2, 725);
     c.fillStyle = '#e2e8f0'; c.font = '400 28px Cairo,sans-serif'; c.direction = 'rtl'; c.fillText('أتمّ بنجاح جميع دروس وتمارين المرحلة ' + stage() + ' بنسبة ١٠٠٪', W / 2, 785); c.direction = 'ltr';
     try{ var _all=(window.CURRICULUM||[]); var _n=_all.length; var _s=_all.filter(function(l){return (l.level||'A1')===cur;}).length; c.fillStyle = '#9fb0c9'; c.font = '400 22px Cairo,sans-serif'; c.fillText(_n ? ('\u062f\u0631\u0648\u0633 \u0627\u0644\u0645\u0631\u062d\u0644\u0629: ' + _s + ' \u0645\u0646 ' + _n + ' \u00b7 \u062a\u0645\u0627\u0631\u064a\u0646 \u0645\u062d\u0644\u0648\u0644\u0629 \u00b7 \u0645\u0634\u0631\u0648\u0639 \u062e\u062a\u0627\u0645\u064a') : '', W / 2, 828); }catch(e){}
+    try{ var _p=passRec(); if(_p){ c.fillStyle='#7dd3fc'; c.font='700 24px Cairo,sans-serif'; c.fillText('\u0627\u0644\u0646\u062a\u064a\u062c\u0629: ' + _p.score + '\u066a', W / 2, 868); } }catch(e){}
     c.save(); c.shadowColor = 'rgba(96,165,250,.55)'; c.shadowBlur = 50; c.beginPath(); c.arc(235, 856, 85, 0, 7); c.fillStyle = '#10172a'; c.fill(); c.restore();
     c.strokeStyle = '#60a5fa'; c.lineWidth = 3; c.beginPath(); c.arc(235, 856, 85, 0, 7); c.stroke(); c.strokeStyle = 'rgba(125,211,252,.5)'; c.lineWidth = 1; c.beginPath(); c.arc(235, 856, 74, 0, 7); c.stroke();
     c.fillStyle = '#34d399'; c.font = '700 64px Cairo,sans-serif'; c.fillText('\u2713', 235, 878); c.fillStyle = '#93c5fd'; c.font = '400 16px Cairo,sans-serif'; if ('letterSpacing' in c) c.letterSpacing = '2px'; c.fillText(site.replace('https://', ''), W / 2, 985); if ('letterSpacing' in c) c.letterSpacing = '0px';
-    var d = dateStr(); c.textAlign = 'right'; c.fillStyle = '#94a3b8'; c.font = '400 17px Cairo,sans-serif'; c.fillText('Date of issue', W - 150, 933); c.fillStyle = '#e8ecf5'; c.font = '700 20px Cairo,sans-serif'; c.fillText(pretty(d), W - 150, 964);
+    var _done = doneStamp(); var d = _done || dateStr(); c.textAlign = 'right'; c.fillStyle = '#94a3b8'; c.font = '400 17px Cairo,sans-serif'; c.fillText(_done ? 'Date of completion' : 'Date of issue', W - 150, 933); c.fillStyle = '#e8ecf5'; c.font = '700 20px Cairo,sans-serif'; c.fillText(pretty(d), W - 150, 964);
     c.fillStyle = '#94a3b8'; c.font = '400 17px Cairo,sans-serif'; c.fillText('Certificate ID', W - 150, 998); c.fillStyle = '#e8ecf5'; c.font = '700 20px Cairo,sans-serif'; c.fillText(certId(name, d), W - 150, 1029); c.textAlign = 'center';
   }
   function links(name) {
-    var d = dateStr().split('-'), id = certId(name, dateStr());
+    var _done = doneStamp(); var _dateUsed = _done || dateStr(); var d = _dateUsed.split('-'), id = certId(name, _dateUsed);
     document.getElementById('lvl-li').href = 'https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=' + encodeURIComponent(course() + ' - Certificate of Completion') + '&organizationName=' + encodeURIComponent('Infinity University Activity') + '&issueYear=' + d[0] + '&issueMonth=' + (+d[1]) + '&certUrl=' + encodeURIComponent(site) + '&certId=' + encodeURIComponent(id);
     document.getElementById('lvl-sh').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(site);
   }
@@ -97,6 +100,7 @@
   function shut() { ov.style.display = 'none'; document.documentElement.style.overflow = ''; }
   function accountName() { try { var a = JSON.parse(get('iua-acct') || 'null'), u = a && a.user; return u ? String(u.name || u.username || '').trim() : ''; } catch (e) { return ''; } }
   function open(level) {
+    if (level === 'B1') { var _p0 = null; try { _p0 = JSON.parse(get('iua-stage-pass-' + slug + '-b1') || 'null'); } catch (e) {} if (!_p0) { if (window.B1_TEST) { window.B1_TEST.open(); return; } } }
     cur = level;
     document.getElementById('lvl-title').textContent = '🎓 مبروك! خلصت المرحلة الأولى';
     ov.style.display = 'flex'; document.documentElement.style.overflow = 'hidden';
