@@ -4,7 +4,7 @@
 window.IUA_GATED = (window.IUA_GATED || ['B1']);
 if (window.IUA_GATED.indexOf('A1') < 0) window.IUA_GATED.push('A1');
 
-window.IUA_STAGE_CFG = {
+var A1_CFG = {
   level: 'A1',
   slug: 'english-from-zero',
   passKey: 'iua-stage-pass-english-from-zero-a1',
@@ -18,3 +18,6 @@ window.IUA_STAGE_CFG = {
   listen: window.A1_LISTEN || [],
   write: window.A1_WRITE || null
 };
+window.IUA_STAGE_CFG = A1_CFG;
+window.IUA_STAGES = window.IUA_STAGES || [];
+if (!window.IUA_STAGES.some(function (c) { return c.level === A1_CFG.level; })) window.IUA_STAGES.push(A1_CFG);

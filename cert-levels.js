@@ -106,8 +106,9 @@
     if (gated.indexOf(level) > -1) {
       var _p0 = null; try { _p0 = JSON.parse(get('iua-stage-pass-' + slug + '-' + String(level).toLowerCase()) || 'null'); } catch (e) {}
       if (!_p0) {
+        var t = (window.IUA_STAGE_TESTS || {})[level] || (level === 'A1' ? window.IUA_STAGE_TEST : null);
+        if (t) { t.open(); return; }
         if (level === 'B1' && window.B1_TEST) { window.B1_TEST.open(); return; }
-        if (level === 'A1' && window.IUA_STAGE_TEST) { window.IUA_STAGE_TEST.open(); return; }
       }
     }
     cur = level;

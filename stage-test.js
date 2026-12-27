@@ -19,9 +19,18 @@
    writing task with the stage's own checker, and writes a pass record only when both conditions
    hold: the paper at 70 percent or more, and the writing at 60 percent or more. */
 (function () {
-  var CFG = window.IUA_STAGE_CFG;
-  if (!CFG || window.__stageTestLoaded) return;
+  if (window.__stageTestLoaded) return;
   window.__stageTestLoaded = 1;
+  var CFGS = (window.IUA_STAGES || []).slice();
+  if (!CFGS.length && window.IUA_STAGE_CFG) CFGS = [window.IUA_STAGE_CFG];
+  if (!CFGS.length) return;
+  window.IUA_STAGE_TESTS = window.IUA_STAGE_TESTS || {};
+  var cssDone = false;
+  CFGS.forEach(function (cfg, idx) { mount(cfg, idx); });
+
+  function mount(CFG, idx) {
+  var SFX = '-' + String(CFG.level || idx).toLowerCase();
+  function byId(n) { return document.getElementById('st-' + n + SFX); }
 
   var L = CFG.level, PLAN = CFG.plan, BANK = CFG.bank || {}, READ = CFG.read || { passages: {}, items: [] },
       LISTEN = CFG.listen || [], WRITE = CFG.write || null, PASS_KEY = CFG.passKey, LAST = CFG.lastKey;
@@ -58,10 +67,10 @@
     return items;
   }
 
-  var css = document.createElement('style');
-  css.textContent = '#st-ov{position:fixed;inset:0;z-index:9999;background:rgba(6,10,18,.86);display:none;align-items:flex-start;justify-content:center;padding:24px 14px;overflow:auto;direction:rtl;font-family:Cairo,sans-serif}' +
-    '#st-box{width:min(760px,100%);background:#0d1524;border:1px solid #24334d;border-radius:18px;padding:20px;color:#e8eefb}' +
-    '#st-box h3{margin:0 0 6px;font-size:1.2rem}#st-box .st-sub{color:#9aa7c2;font-size:.9rem;margin-bottom:14px}' +
+  if (!cssDone) { cssDone = true; var css = document.createElement('style');
+  css.textContent = '.st-ov{position:fixed;inset:0;z-index:9999;background:rgba(6,10,18,.86);display:none;align-items:flex-start;justify-content:center;padding:24px 14px;overflow:auto;direction:rtl;font-family:Cairo,sans-serif}' +
+    '.st-box{width:min(760px,100%);background:#0d1524;border:1px solid #24334d;border-radius:18px;padding:20px;color:#e8eefb}' +
+    '.st-box h3{margin:0 0 6px;font-size:1.2rem}.st-box .st-sub{color:#9aa7c2;font-size:.9rem;margin-bottom:14px}' +
     '.st-q{border-top:1px solid #1d2a41;padding:12px 0;direction:ltr;text-align:left}.st-q b{display:block;margin-bottom:8px;line-height:1.8;direction:ltr;text-align:left;unicode-bidi:plaintext}' +
     '.st-o{display:block;margin:4px 0;padding:8px 10px;border:1px solid #24334d;border-radius:10px;cursor:pointer;font-size:.95rem;direction:ltr;text-align:left}' +
     '.st-o.sel{border-color:#3b82f6;background:rgba(59,130,246,.10)}' +
@@ -73,23 +82,24 @@
     '.st-write{margin-top:18px;padding:14px;border:1px solid #2b3d5c;border-radius:12px;background:#0a1120}' +
     '.st-write h4{margin:0 0 8px;color:#93c5fd;font-size:1rem}.st-brief{color:#dbe4f3;font-size:.95rem;line-height:1.8;margin:0 0 8px}' +
     '.st-crit{color:#9fb0c9;font-size:.85rem;line-height:1.9;margin:0 0 10px;padding-inline-start:18px}' +
-    '#st-wtext{width:100%;min-height:190px;padding:12px;border-radius:10px;border:1px solid #2b3d5c;background:#0d1524;color:#e8eefb;font:400 15px Cairo,sans-serif;direction:ltr;text-align:left;line-height:1.7}' +
-    '#st-wcount{color:#9aa7c2;font-size:.85rem;margin:6px 0}#st-wres{font-size:.9rem;line-height:1.9}' +
-    '#st-send{margin-top:14px;padding:12px 20px;border:0;border-radius:12px;background:linear-gradient(135deg,#2563eb,#7c5cff);color:#fff;font:700 15px Cairo,sans-serif;cursor:pointer}' +
-    '#st-res{margin-top:12px;font-weight:700}#st-x{float:left;background:none;border:0;color:#9aa7c2;font-size:1.3rem;cursor:pointer}' +
-    '#st-fab{position:fixed;inset-inline-start:18px;bottom:130px;z-index:9997;padding:12px 18px;border:1px solid #60a5fa;border-radius:14px;background:linear-gradient(135deg,#1d4ed8,#3b82f6);color:#fff;font:700 15px Cairo,sans-serif;cursor:pointer;display:none}';
-  document.head.appendChild(css);
+    '.st-wtext{width:100%;min-height:190px;padding:12px;border-radius:10px;border:1px solid #2b3d5c;background:#0d1524;color:#e8eefb;font:400 15px Cairo,sans-serif;direction:ltr;text-align:left;line-height:1.7}' +
+    '.st-wcount{color:#9aa7c2;font-size:.85rem;margin:6px 0}.st-wres{font-size:.9rem;line-height:1.9}' +
+    '.st-send{margin-top:14px;padding:12px 20px;border:0;border-radius:12px;background:linear-gradient(135deg,#2563eb,#7c5cff);color:#fff;font:700 15px Cairo,sans-serif;cursor:pointer}' +
+    '.st-res{margin-top:12px;font-weight:700}.st-x{float:left;background:none;border:0;color:#9aa7c2;font-size:1.3rem;cursor:pointer}' +
+    '.st-fab{position:fixed;inset-inline-start:18px;bottom:130px;z-index:9997;padding:12px 18px;border:1px solid #60a5fa;border-radius:14px;background:linear-gradient(135deg,#1d4ed8,#3b82f6);color:#fff;font:700 15px Cairo,sans-serif;cursor:pointer;display:none}';
+  document.head.appendChild(css); }
 
   var ov = document.createElement('div');
-  ov.id = 'st-ov';
-  ov.innerHTML = '<div id="st-box"><button id="st-x" type="button" aria-label="إغلاق">✕</button>' +
+  ov.id = 'st-ov' + SFX; ov.className = 'st-ov';
+  ov.innerHTML = '<div id="st-box' + SFX + '" class="st-box"><button id="st-x' + SFX + '" class="st-x" type="button" aria-label="إغلاق">✕</button>' +
     '<h3>' + esc(CFG.title) + '</h3>' +
     '<div class="st-sub">' + esc(CFG.subtitle || '') + '</div>' +
-    '<div id="st-qs"></div><button id="st-send" type="button">سلّم الامتحان</button><div id="st-res"></div></div>';
+    '<div id="st-qs' + SFX + '"></div><button id="st-send' + SFX + '" class="st-send" type="button">سلّم الامتحان</button><div id="st-res' + SFX + '" class="st-res"></div></div>';
   document.body.appendChild(ov);
 
   var fab = document.createElement('button');
-  fab.id = 'st-fab'; fab.type = 'button'; fab.textContent = CFG.fabText || ('📝 ' + CFG.title);
+  fab.id = 'st-fab' + SFX; fab.className = 'st-fab'; fab.type = 'button'; fab.textContent = CFG.fabText || ('📝 ' + CFG.title);
+  fab.style.bottom = (130 + idx * 58) + 'px';
   document.body.appendChild(fab);
 
   var current = null, answers = {}, submitted = false;
@@ -117,7 +127,7 @@
 
   function openTest() {
     current = buildTest(); answers = {}; submitted = false;
-    var host = document.getElementById('st-qs'), html = '', lastP = null, listenCard = false;
+    var host = byId('qs'), html = '', lastP = null, listenCard = false;
     current.forEach(function (item, i) {
       var q = item.q;
       if (item.sec === 'reading' && item.p !== lastP) {
@@ -141,8 +151,8 @@
       html += '<div class="st-write"><h4>Writing task — لازم ٦٠٪ على الأقل</h4>' +
         '<p class="st-brief">' + esc(WRITE.prompt.brief) + '</p>' +
         '<ol class="st-crit">' + WRITE.prompt.checklist.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' +
-        '<textarea id="st-wtext" dir="ltr" placeholder="' + esc(WRITE.prompt.placeholder || 'Write here...') + '"></textarea>' +
-        '<div id="st-wcount">٠ كلمة</div><div id="st-wres"></div></div>';
+        '<textarea id="st-wtext' + SFX + '" class="st-wtext" dir="ltr" placeholder="' + esc(WRITE.prompt.placeholder || 'Write here...') + '"></textarea>' +
+        '<div id="st-wcount' + SFX + '" class="st-wcount">٠ كلمة</div><div id="st-wres' + SFX + '" class="st-wres"></div></div>';
     }
     host.innerHTML = html;
     host.querySelectorAll('.st-o').forEach(function (el) {
@@ -156,10 +166,10 @@
     });
     host.querySelectorAll('.st-play').forEach(function (b) { b.addEventListener('click', function () { playClip(b); }); });
     if (WRITE) {
-      var ta = document.getElementById('st-wtext');
-      ta.addEventListener('input', function () { document.getElementById('st-wcount').textContent = WRITE.words(ta.value) + ' كلمة'; });
+      var ta = byId('wtext');
+      ta.addEventListener('input', function () { byId('wcount').textContent = WRITE.words(ta.value) + ' كلمة'; });
     }
-    document.getElementById('st-res').textContent = '';
+    byId('res').textContent = '';
     ov.style.display = 'flex';
     document.documentElement.style.overflow = 'hidden';
   }
@@ -170,9 +180,9 @@
     var pct = Math.round(correct / current.length * 100);
     var wr = null;
     if (WRITE) {
-      var ta = document.getElementById('st-wtext');
+      var ta = byId('wtext');
       wr = WRITE.score(ta ? ta.value : '');
-      var box = document.getElementById('st-wres');
+      var box = byId('wres');
       if (box) {
         box.innerHTML = '<b>تقييم الكتابة: ' + wr.pct + '٪ (' + wr.met + ' من ' + wr.total + ' معايير) — رُوجعت بمعايير شكلية، مش تصحيح لغوي</b>' +
           '<ul class="st-crit">' + wr.criteria.map(function (c) { return '<li>' + (c.ok ? '✅ ' : '❌ ') + esc(c.name) + (c.note ? ' — ' + esc(c.note) : '') + '</li>'; }).join('') + '</ul>';
@@ -181,7 +191,7 @@
     var writingOk = wr ? wr.pct >= 60 : true;
     var passed = pct >= 70 && writingOk;
     submitted = true;
-    var res = document.getElementById('st-res');
+    var res = byId('res');
     if (passed) {
       var rec = { score: pct, correct: correct, total: current.length, date: new Date().toISOString().slice(0, 10), at: Date.now() };
       if (wr) rec.writing = wr.pct;
@@ -199,13 +209,13 @@
       var b2 = document.createElement('div');
       b2.className = 'st-script';
       b2.innerHTML = '<b>نص مقاطع الاستماع (بيظهر بعد التسليم بس)</b>' + lis.map(function (it) { return '<div>' + esc(it.q.script || '') + '</div>'; }).join('');
-      document.getElementById('st-box').appendChild(b2);
+      byId('box').appendChild(b2);
     }
     try { speechSynthesis.cancel(); } catch (e) {}
   }
 
-  document.getElementById('st-send').addEventListener('click', submit);
-  document.getElementById('st-x').addEventListener('click', function () { ov.style.display = 'none'; document.documentElement.style.overflow = ''; });
+  byId('send').addEventListener('click', submit);
+  byId('x').addEventListener('click', function () { ov.style.display = 'none'; document.documentElement.style.overflow = ''; });
   fab.addEventListener('click', openTest);
 
   function refresh() {
@@ -219,5 +229,8 @@
     } catch (e) { fab.style.display = 'none'; }
   }
   setInterval(refresh, 2000); refresh();
-  window.IUA_STAGE_TEST = { open: openTest, build: buildTest, level: L, passKey: PASS_KEY };
+  var api = { open: openTest, build: buildTest, level: L, passKey: PASS_KEY };
+  window.IUA_STAGE_TESTS[L] = api;
+  if (!window.IUA_STAGE_TEST) window.IUA_STAGE_TEST = api;
+  }
 })();
