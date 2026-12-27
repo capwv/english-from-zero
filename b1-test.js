@@ -1,7 +1,8 @@
 /* B1 stage test — engine + item bank.
    Draws 40 items per attempt (15 grammar, 10 vocabulary, 10 reading, 5 listening),
    scores them, and stores a pass record that the certificate reads.
-   Pass mark: 70% overall, and at least 60% on the writing task (handled in the rubric block). */
+   Pass mark: 70% overall on 40 multiple-choice items (15 grammar, 10 vocabulary, 10 reading, 5 listening).
+   No writing task and no rubric are built yet: this gate tests recognition only. */
 (function () {
   if (window.__b1Test) return; window.__b1Test = 1;
   var slug = 'english-from-zero';
