@@ -126,9 +126,10 @@
     st.levels.forEach(function (lv) { var p = st.progress(lv); if (p.total > 0 && p.done === p.total) best = lv; });
     if (!best) { fab.style.display = 'none'; return; }
     cur = best;
+    var code = String(best);
     var passed = false;
-    try { passed = !!JSON.parse(localStorage.getItem('iua-stage-pass-' + slug + '-' + best.id.toLowerCase()) || 'null'); } catch (e) {}
-    if (best.id === 'B1' && !passed) { fab.style.display = 'none'; return; }
+    try { passed = !!JSON.parse(localStorage.getItem('iua-stage-pass-' + slug + '-' + code.toLowerCase()) || 'null'); } catch (e) {}
+    if (code === 'B1' && !passed) { fab.style.display = 'none'; return; }
     fab.textContent = passed ? '🎓 شهادتك جاهزة' : ('🎓 شهادة إتمام المرحلة ' + stage() + ' جاهزة');
     fab.style.display = 'flex';
   }
