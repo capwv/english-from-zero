@@ -322,7 +322,8 @@
           t.style.setProperty('max-width', 'none', 'important');
           t.style.setProperty('margin', '8px', 'important');
           t.style.setProperty('box-shadow', 'none', 'important');
-          m.appendChild(t);
+          var ft = m.querySelector('footer');
+          if (ft && ft.parentNode) { ft.parentNode.insertBefore(t, ft); } else { m.appendChild(t); }
         }
       }
     }
