@@ -138,6 +138,22 @@
     var t = rec.date ? Date.parse(rec.date + 'T00:00:00') : 0;
     return isNaN(t) ? 0 : t;
   }
+  var NOTICE_KEY = 'iua-cert-notice:' + location.pathname;
+  var noticeTimer = null;
+  function notice(code) {
+    var seen = null; try { seen = localStorage.getItem(NOTICE_KEY); } catch (e) {}
+    if (seen === code) { fab.style.display = 'none'; return; }
+    try { localStorage.setItem(NOTICE_KEY, code); } catch (e) {}
+    var oldX = fab.querySelector('.lvl-fab-x'); if (oldX) oldX.parentNode.removeChild(oldX);
+    var x = document.createElement('span');
+    x.className = 'lvl-fab-x'; x.textContent = '\u00d7';
+    x.style.cssText = 'margin-inline-start:10px;font-weight:900;font-size:15px;line-height:1;opacity:.75';
+    x.onclick = function (ev) { ev.stopPropagation(); ev.preventDefault(); fab.style.display = 'none'; if (noticeTimer) clearTimeout(noticeTimer); };
+    fab.appendChild(x);
+    fab.style.display = 'flex';
+    if (noticeTimer) clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(function () { fab.style.display = 'none'; }, 6000);
+  }
   function check() {
     var st = window.IUA_LEVELS_STATE; if (!st) return;
     var finished = st.levels.filter(function (lv) { var p = st.progress(lv); return p.total > 0 && p.done === p.total; });
@@ -160,7 +176,7 @@
     var passed = !!passOf(best);
     if ((window.IUA_GATED || ['B1']).indexOf(code) > -1 && !passed) { fab.style.display = 'none'; return; }
     fab.textContent = passed ? '🎓 شهادتك جاهزة' : ('🎓 شهادة إتمام المرحلة ' + stage() + ' جاهزة');
-    fab.style.display = 'flex';
+    notice(code);
   }
   function mount() {
     document.body.appendChild(fab); document.body.appendChild(ov); bind(); check();
