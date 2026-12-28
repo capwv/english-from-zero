@@ -34,7 +34,11 @@
   var logo = new Image(); logo.crossOrigin = 'anonymous'; logo.onload = function () { if (ov.style.display === 'flex') render(); }; logo.src = LOGO;
   function rnd(seed) { var s = seed; return function () { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; }; }
   function hash(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0); }
-  function certId(name, date) { var s2 = slug + '-' + cur.toLowerCase(); var a = hash(s2 + '|' + name + '|' + date).toString(36).toUpperCase().padStart(7, '0').slice(-7); var b = hash(date + name + s2).toString(36).toUpperCase().padStart(4, '0').slice(-4); var p = slug.replace('-from-zero', '').replace(/[^a-z]/g, '').slice(0, 3).toUpperCase(); return 'IUA-' + p + '-' + a + b; }
+  /* Level certificates are checkable too: IUA-ENGL-<LEVEL>-<username>-<4 char check>.
+     The same iuaChk() lives in cert.js, roadmaps.js and verify.html; keep them identical. */
+  function iuaChk(s) { var h = 2166136261, i, o = '', A = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'; for (i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } for (i = 0; i < 4; i++) { h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0; o += A.charAt(h >>> 27); } return o; }
+  function acctUser() { try { var a = JSON.parse(get('iua-acct') || 'null'); return a && a.user ? a.user : null; } catch (e) { return null; } }
+  function certId() { var u = acctUser(), lv = String(cur || 'A1').toUpperCase(), n = (u && u.username) || ''; return 'IUA-ENGL-' + lv + '-' + n + '-' + iuaChk('ENGL|' + lv + '|' + n); }
   function doneStamp() { try { return get('iua-stage-done-' + slug + '-' + cur.toLowerCase()); } catch (e) { return null; } }
   function passRec() { try { return JSON.parse(get('iua-stage-pass-' + slug + '-' + cur.toLowerCase()) || 'null'); } catch (e) { return null; } }
   function dateStr() { var d = get(KD()); if (!d) { var n = new Date(), z = function (x) { return (x < 10 ? '0' : '') + x; }; d = n.getFullYear() + '-' + z(n.getMonth() + 1) + '-' + z(n.getDate()); set(KD(), d); } return d; }
@@ -75,7 +79,10 @@
     c.strokeStyle = '#60a5fa'; c.lineWidth = 3; c.beginPath(); c.arc(235, 856, 85, 0, 7); c.stroke(); c.strokeStyle = 'rgba(125,211,252,.5)'; c.lineWidth = 1; c.beginPath(); c.arc(235, 856, 74, 0, 7); c.stroke();
     c.fillStyle = '#34d399'; c.font = '700 64px Cairo,sans-serif'; c.fillText('\u2713', 235, 878); if (gated) { c.fillStyle = '#34d399'; c.font = '700 18px Cairo,sans-serif'; c.fillText('PASS · ناجح', 235, 975); } c.fillStyle = '#93c5fd'; c.font = '400 16px Cairo,sans-serif'; if ('letterSpacing' in c) c.letterSpacing = '2px'; c.fillText(site.replace('https://', ''), W / 2, 985); if ('letterSpacing' in c) c.letterSpacing = '0px';
     var _done = doneStamp(); var d = _done || dateStr(); c.textAlign = 'right'; c.fillStyle = '#94a3b8'; c.font = '400 17px Cairo,sans-serif'; c.fillText(_done ? 'Date of completion' : 'Date of issue', W - 150, 933); c.fillStyle = '#e8ecf5'; c.font = '700 20px Cairo,sans-serif'; c.fillText(pretty(d), W - 150, 964);
-    c.fillStyle = '#94a3b8'; c.font = '400 17px Cairo,sans-serif'; c.fillText('Certificate ID', W - 150, 998); c.fillStyle = '#e8ecf5'; c.font = '700 20px Cairo,sans-serif'; c.fillText(certId(name, d), W - 150, 1029); c.textAlign = 'center';
+    c.fillStyle = '#94a3b8'; c.font = '400 17px Cairo,sans-serif'; c.fillText('Certificate ID', W - 150, 998);
+    var _id = certId(), _is = 20; c.font = '700 ' + _is + 'px Cairo,sans-serif'; while (c.measureText(_id).width > 430 && _is > 12) { _is -= 1; c.font = '700 ' + _is + 'px Cairo,sans-serif'; }
+    c.fillStyle = '#e8ecf5'; c.fillText(_id, W - 150, 1029);
+    c.fillStyle = '#7dd3fc'; c.font = '400 15px Cairo,sans-serif'; c.fillText('verify: capwv.github.io/SAMS-Hub/verify', W - 150, 1058); c.textAlign = 'center';
   }
   function links(name) {
     var _done = doneStamp(); var _dateUsed = _done || dateStr(); var d = _dateUsed.split('-'), id = certId(name, _dateUsed);
@@ -111,6 +118,7 @@
         if (level === 'B1' && window.B1_TEST) { window.B1_TEST.open(); return; }
       }
     }
+    if (!acctUser()) { if (window.__iuaAccount && window.__iuaAccount.open) { window.__iuaAccount.open('up'); } else { alert('سجّل دخول الأول علشان شهادة المستوى تبقى قابلة للتحقق بكود.'); } return; }
     cur = level;
     document.getElementById('lvl-title').textContent = '🎓 مبروك! خلصت المرحلة ' + stage();
     ov.style.display = 'flex'; document.documentElement.style.overflow = 'hidden';
