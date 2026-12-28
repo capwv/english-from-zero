@@ -47,7 +47,7 @@
   function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
   function draw(name) {
     var cv = document.getElementById('lvl-cv'), c = cv.getContext('2d'), W = 1600, H = 1131; name = (name || '').trim() || 'Your Name';
-    var _pass = null; try { _pass = passRec(); } catch (e) {} var gated = !!_pass; var _lc = false; try { var _st = window.IUA_LEVELS_STATE, _pp = _st && _st.progress(cur); _lc = !!(_pp && _pp.total > 0 && _pp.done === _pp.total); } catch (e) {}
+    var _pass = null; try { _pass = passRec(); } catch (e) {} var _lc = false; try { var _st = window.IUA_LEVELS_STATE, _pp = _st && _st.progress(cur); _lc = !!(_pp && _pp.total > 0 && _pp.done === _pp.total); } catch (e) {} var gated = !!(_pass && _lc); var examOnly = !!(_pass && !_lc);
     c.direction = 'ltr'; c.clearRect(0, 0, W, H); c.fillStyle = '#04060d'; c.fillRect(0, 0, W, H);
     glow(c, 800, -60, 1000, 'rgba(59,130,246,.38)'); glow(c, 1440, 110, 640, 'rgba(139,92,246,.22)'); glow(c, 100, 320, 640, 'rgba(56,189,248,.16)'); glow(c, 800, 1200, 800, 'rgba(59,130,246,.2)');
     var g = c.createLinearGradient(34, 34, W - 34, H - 34); g.addColorStop(0, '#60a5fa'); g.addColorStop(.35, '#1e2a47'); g.addColorStop(.65, '#1e2a47'); g.addColorStop(1, '#8b5cf6');
@@ -62,18 +62,17 @@
     c.fillStyle = '#93c5fd'; c.font = '700 19px Cairo,sans-serif'; if ('letterSpacing' in c) c.letterSpacing = '7px'; c.fillText('INFINITY UNIVERSITY ACTIVITY', W / 2 + 3, 240);
     var tg = c.createLinearGradient(520, 0, 1080, 0); tg.addColorStop(0, '#7dd3fc'); tg.addColorStop(.5, '#60a5fa'); tg.addColorStop(1, '#a78bfa');
     c.fillStyle = tg; c.font = '800 84px Cairo,sans-serif'; if ('letterSpacing' in c) c.letterSpacing = '8px'; c.fillText('CERTIFICATE', W / 2 + 4, 345);
-    if ('letterSpacing' in c) c.letterSpacing = '2px'; c.fillStyle = '#cbd5e1'; c.font = '600 25px Cairo,sans-serif'; c.fillText(gated ? 'OF COMPLETION  •  شهادة اجتياز المرحلة' : 'OF COMPLETION  •  شهادة إتمام دروس المرحلة', W / 2, 395);
+    if ('letterSpacing' in c) c.letterSpacing = '2px'; c.fillStyle = '#cbd5e1'; c.font = '600 25px Cairo,sans-serif'; c.fillText(gated ? 'OF COMPLETION  •  شهادة اجتياز المرحلة' : (examOnly ? 'OF COMPLETION  •  شهادة اجتياز اختبار المرحلة' : 'OF COMPLETION  •  شهادة إتمام دروس المرحلة'), W / 2, 395);
     if ('letterSpacing' in c) c.letterSpacing = '0px';
     c.fillStyle = '#94a3b8'; c.font = '400 22px Cairo,sans-serif'; c.fillText('This certifies that', W / 2, 465);
     var fs = 80; c.font = '700 ' + fs + 'px Cairo,sans-serif'; while (c.measureText(name).width > 1000 && fs > 34) { fs -= 4; c.font = '700 ' + fs + 'px Cairo,sans-serif'; }
     c.shadowColor = 'rgba(96,165,250,.55)'; c.shadowBlur = 40; c.fillStyle = '#fff'; c.fillText(name, W / 2, 575); c.shadowBlur = 0;
     var lg = c.createLinearGradient(360, 0, 1240, 0); lg.addColorStop(0, 'rgba(96,165,250,0)'); lg.addColorStop(.3, '#60a5fa'); lg.addColorStop(.7, '#a78bfa'); lg.addColorStop(1, 'rgba(167,139,250,0)'); c.fillStyle = lg; c.fillRect(360, 606, 880, 2);
-    c.fillStyle = '#94a3b8'; c.font = '400 24px Cairo,sans-serif'; c.fillText(gated ? ('has passed the Stage ' + stageEn() + ' test' + (_lc ? ' and completed all its lessons and exercises' : '')) : ('has completed all lessons and exercises of Stage ' + stageEn()), W / 2, 660);
+    c.fillStyle = '#94a3b8'; c.font = '400 24px Cairo,sans-serif'; c.fillText(gated ? ('has passed the Stage ' + stageEn() + ' test and completed all its lessons and exercises') : (examOnly ? ('has passed the Stage ' + stageEn() + ' test; its lessons and exercises are not all complete yet') : ('has completed all lessons and exercises of Stage ' + stageEn())), W / 2, 660);
     var cf = 50; c.font = '700 ' + cf + 'px Cairo,sans-serif'; while (c.measureText(course()).width > 1100 && cf > 30) { cf -= 3; c.font = '700 ' + cf + 'px Cairo,sans-serif'; }
     c.fillStyle = '#7dd3fc'; c.fillText(course(), W / 2, 725);
-    c.fillStyle = '#e2e8f0'; c.font = '400 28px Cairo,sans-serif'; c.direction = 'rtl'; c.fillText(gated ? ('اجتاز اختبار المرحلة ' + stage() + ' بنجاح' + (_lc ? '، وأتمّ جميع دروسها وتمارينها' : '')) : ('أتمّ جميع دروس وتمارين المرحلة ' + stage()), W / 2, 785); c.direction = 'ltr';
-    try{ var _all=(window.CURRICULUM||[]); var _n=_all.length; var _s=_all.filter(function(l){return (l.level||'A1')===cur;}).length; c.fillStyle = '#9fb0c9'; c.font = '400 22px Cairo,sans-serif'; c.direction='rtl'; c.fillText(_n ? ('دروس المرحلة في الكورس: ' + ar(_s) + ' \u0645\u0646 ' + ar(_n) + ' \u00b7 \u062a\u0645\u0627\u0631\u064a\u0646 \u0645\u062d\u0644\u0648\u0644\u0629 \u00b7 \u0645\u0634\u0631\u0648\u0639 \u062e\u062a\u0627\u0645\u064a') : '', W / 2, 828); c.direction='ltr'; }catch(e){}
-    try{ if(gated){ c.fillStyle='#7dd3fc'; c.font='700 24px Cairo,sans-serif'; c.direction='rtl'; c.fillText('النتيجة: ' + ar(_pass.score) + '\u066a · ' + ar(_pass.correct) + ' من ' + ar(_pass.total) + ' سؤال · النجاح ٧٠\u066a', W / 2, 868);
+    c.fillStyle = '#e2e8f0'; c.font = '400 28px Cairo,sans-serif'; c.direction = 'rtl'; c.fillText(gated ? ('اجتاز اختبار المرحلة ' + stage() + ' بنجاح، وأتمّ جميع دروسها وتمارينها') : (examOnly ? ('اجتاز اختبار المرحلة ' + stage() + '، ولسه ما أتمّش جميع دروسها وتمارينها') : ('أتمّ جميع دروس وتمارين المرحلة ' + stage())), W / 2, 785); c.direction = 'ltr';
+    try{ if(_pass){ c.fillStyle='#7dd3fc'; c.font='700 24px Cairo,sans-serif'; c.direction='rtl'; c.fillText('النتيجة: ' + ar(_pass.score) + '\u066a · ' + ar(_pass.correct) + ' من ' + ar(_pass.total) + ' سؤال · النجاح ٧٠\u066a', W / 2, 868);
       if(_pass.writing!=null){ c.fillStyle='#7dd3fc'; c.font='700 24px Cairo,sans-serif'; c.fillText('الكتابة: ' + ar(_pass.writing) + '\u066a · رُوجعت بمعايير شكلية', W / 2, 902); } c.direction='ltr'; } }catch(e){}
     c.save(); c.shadowColor = 'rgba(96,165,250,.55)'; c.shadowBlur = 50; c.beginPath(); c.arc(235, 856, 85, 0, 7); c.fillStyle = '#10172a'; c.fill(); c.restore();
     c.strokeStyle = '#60a5fa'; c.lineWidth = 3; c.beginPath(); c.arc(235, 856, 85, 0, 7); c.stroke(); c.strokeStyle = 'rgba(125,211,252,.5)'; c.lineWidth = 1; c.beginPath(); c.arc(235, 856, 74, 0, 7); c.stroke();

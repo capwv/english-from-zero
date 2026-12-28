@@ -125,6 +125,7 @@
   ov.innerHTML = '<div id="b1t-box"><button id="b1t-x" type="button" aria-label="إغلاق">✕</button>' +
     '<h3>امتحان المرحلة الثالثة (B1)</h3>' +
     '<div class="b1t-sub">٤٠ سؤال · نصّين للقراءة ومقاطع استماع · مهمة كتابة · للنجاح لازم ٧٠٪ في الاختيار و٦٠٪ في الكتابة · كل محاولة بنصوص وأسئلة مختلفة</div>' +
+    '<div class="b1t-sub" style="margin-top:6px">النجاح في المرحلة = تخلّص كل دروسها + تنجح في الامتحان (٧٠٪ في الاختيار و٦٠٪ في الكتابة). الشهادة بتطلع بعد الاتنين.</div>' +
     '<div id="b1t-qs"></div><button id="b1t-send" type="button">سلّم الامتحان</button><div id="b1t-res"></div></div>';
   document.body.appendChild(ov);
 
