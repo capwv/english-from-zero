@@ -264,7 +264,19 @@
       var b1 = (window.CURRICULUM || []).filter(function (l) { return (l.level || 'A1') === 'B1'; });
       var all = b1.length && b1.every(function (l) { return done[l.id]; });
       var pass = null; try { pass = JSON.parse(localStorage.getItem(PASS_KEY) || 'null'); } catch (e) {}
-      fab.style.display = (all && !pass) ? 'block' : 'none';
+      var doneN = b1.filter(function (l) { return done[l.id]; }).length;
+      var reset = function () { fab.style.background = ''; fab.style.borderColor = ''; fab.style.color = ''; fab.style.cursor = ''; fab.disabled = false; };
+      if (pass) { fab.style.display = 'none'; reset(); return; }
+      if (all) {
+        reset();
+        fab.textContent = '📝 امتحان المرحلة الثالثة';
+        fab.style.display = 'block';
+      } else {
+        fab.textContent = '🔒 امتحان المرحلة الثالثة يفتح لما تخلّص دروس المرحلة (' + doneN + ' من ' + b1.length + ')';
+        fab.disabled = true;
+        fab.style.background = '#1a2334'; fab.style.borderColor = '#3a4a63'; fab.style.color = '#9aa7c2'; fab.style.cursor = 'default';
+        fab.style.display = 'block';
+      }
     } catch (e) { fab.style.display = 'none'; }
   }
   setInterval(refresh, 2000); refresh();
