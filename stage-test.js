@@ -86,7 +86,7 @@
     '.st-wcount{color:#9aa7c2;font-size:.85rem;margin:6px 0}.st-wres{font-size:.9rem;line-height:1.9}' +
     '.st-send{margin-top:14px;padding:12px 20px;border:0;border-radius:12px;background:linear-gradient(135deg,#2563eb,#7c5cff);color:#fff;font:700 15px Cairo,sans-serif;cursor:pointer}' +
     '.st-res{margin-top:12px;font-weight:700}.st-x{float:left;background:none;border:0;color:#9aa7c2;font-size:1.3rem;cursor:pointer}' +
-    '.st-fab{position:fixed;inset-inline-start:18px;bottom:130px;z-index:9997;padding:12px 18px;border:1px solid #60a5fa;border-radius:14px;background:linear-gradient(135deg,#1d4ed8,#3b82f6);color:#fff;font:700 15px Cairo,sans-serif;cursor:pointer;display:none}';
+    '.st-fab{position:static;display:none;margin-top:6px;padding:9px 14px;border:1px solid #60a5fa;border-radius:10px;background:linear-gradient(135deg,#1d4ed8,#3b82f6);color:#fff;font:700 13px/1.5 Cairo,sans-serif;cursor:pointer;white-space:normal;text-align:center}';
   document.head.appendChild(css); }
 
   var ov = document.createElement('div');
@@ -99,8 +99,14 @@
 
   var fab = document.createElement('button');
   fab.id = 'st-fab' + SFX; fab.className = 'st-fab'; fab.type = 'button'; fab.textContent = CFG.fabText || ('📝 ' + CFG.title);
-  fab.style.bottom = (130 + idx * 58) + 'px';
-  document.body.appendChild(fab);
+  /* The exam lives inside its stage card, never as a floating button: on a phone the floating
+     buttons sat on top of each other and the A1 exam could not be tapped at all. */
+  function stageCard() {
+    var card = document.getElementById('lvlcard-' + L);
+    var actions = card ? card.querySelector('.lvl-card-actions') : null;
+    if (actions && fab.parentNode !== actions) actions.appendChild(fab);
+    return actions;
+  }
 
   var current = null, answers = {}, submitted = false;
 
@@ -220,12 +226,13 @@
 
   function refresh() {
     try {
+      stageCard();
       var pr = JSON.parse(localStorage.getItem('english-zero-progress-v1') || '{}');
       var done = pr.done || {};
       var ls = (window.CURRICULUM || []).filter(function (l) { return (l.level || 'A1') === L; });
       var all = ls.length && ls.every(function (l) { return done[l.id]; });
       var pass = null; try { pass = JSON.parse(localStorage.getItem(PASS_KEY) || 'null'); } catch (e) {}
-      fab.style.display = (all && !pass) ? 'block' : 'none';
+      fab.style.display = (all && !pass) ? 'inline-block' : 'none';
     } catch (e) { fab.style.display = 'none'; }
   }
   setInterval(refresh, 2000); refresh();
