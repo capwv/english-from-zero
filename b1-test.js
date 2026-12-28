@@ -266,11 +266,25 @@
       var pass = null; try { pass = JSON.parse(localStorage.getItem(PASS_KEY) || 'null'); } catch (e) {}
       var doneN = b1.filter(function (l) { return done[l.id]; }).length;
       var reset = function () { fab.style.background = ''; fab.style.borderColor = ''; fab.style.color = ''; fab.style.cursor = ''; fab.disabled = false; };
-      if (pass) { fab.style.display = 'none'; reset(); return; }
+      var note = document.getElementById('b1t-lock');
+      var card = document.getElementById('lvlcard-B1');
+      var holder = card ? card.querySelector('.lvl-card-actions') : null;
+      var dropNote = function () { if (note && note.parentNode) note.parentNode.removeChild(note); };
+      if (pass) { fab.style.display = 'none'; reset(); dropNote(); return; }
       if (all) {
         reset();
+        dropNote();
         fab.textContent = '📝 امتحان المرحلة الثالثة';
         fab.style.display = 'block';
+      } else if (holder) {
+        fab.style.display = 'none'; reset();
+        if (!note) {
+          note = document.createElement('div');
+          note.id = 'b1t-lock';
+          note.style.cssText = 'margin-top:10px;padding:9px 12px;border:1px dashed #3a4a63;border-radius:10px;color:#9aa7c2;background:#131b2b;font:600 12px/1.6 Cairo,sans-serif;text-align:start';
+          holder.parentNode.insertBefore(note, holder.nextSibling);
+        }
+        note.textContent = '🔒 امتحان المرحلة الثالثة يفتح لما تخلّص دروس المرحلة (' + doneN + ' من ' + b1.length + ')';
       } else {
         fab.textContent = '🔒 امتحان المرحلة الثالثة يفتح لما تخلّص دروس المرحلة (' + doneN + ' من ' + b1.length + ')';
         fab.disabled = true;
@@ -280,5 +294,21 @@
     } catch (e) { fab.style.display = 'none'; }
   }
   setInterval(refresh, 2000); refresh();
+
+  (function () {
+    function fixNudge() {
+      if (window.innerWidth > 760) return;
+      var n = document.getElementById('iua-tst');
+      if (!n) return;
+      n.style.setProperty('left', '8px', 'important');
+      n.style.setProperty('right', '8px', 'important');
+      n.style.setProperty('bottom', '8px', 'important');
+      n.style.setProperty('top', 'auto', 'important');
+      n.style.setProperty('max-width', 'none', 'important');
+    }
+    setInterval(fixNudge, 1200);
+    fixNudge();
+  })();
+
   window.B1_TEST = { open: openTest, build: buildTest, bank: BANK, read: READ, listen: LISTEN, passKey: PASS_KEY };
 })();
