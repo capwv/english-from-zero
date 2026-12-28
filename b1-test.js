@@ -296,18 +296,38 @@
   setInterval(refresh, 2000); refresh();
 
   (function () {
-    function fixNudge() {
+    function dock() {
       if (window.innerWidth > 760) return;
-      var n = document.getElementById('iua-tst');
-      if (!n) return;
-      n.style.setProperty('left', '8px', 'important');
-      n.style.setProperty('right', '8px', 'important');
-      n.style.setProperty('bottom', '8px', 'important');
-      n.style.setProperty('top', 'auto', 'important');
-      n.style.setProperty('max-width', 'none', 'important');
+      var ab = document.getElementById('iua-ab');
+      if (ab && ab.parentElement === document.body) {
+        var h = document.querySelector('header.iua-top') || document.querySelector('header');
+        if (h && h.parentNode) {
+          ab.style.setProperty('position', 'static', 'important');
+          ab.style.setProperty('inset', 'auto', 'important');
+          ab.style.setProperty('margin', '8px', 'important');
+          ab.style.setProperty('width', 'auto', 'important');
+          h.parentNode.insertBefore(ab, h.nextSibling);
+        }
+      }
+      var t = document.getElementById('iua-tst');
+      if (t && t.parentElement === document.body) {
+        var m = document.querySelector('main#content') || document.querySelector('main');
+        if (m) {
+          t.style.setProperty('position', 'static', 'important');
+          t.style.setProperty('inset', 'auto', 'important');
+          t.style.setProperty('left', 'auto', 'important');
+          t.style.setProperty('right', 'auto', 'important');
+          t.style.setProperty('top', 'auto', 'important');
+          t.style.setProperty('bottom', 'auto', 'important');
+          t.style.setProperty('max-width', 'none', 'important');
+          t.style.setProperty('margin', '8px', 'important');
+          t.style.setProperty('box-shadow', 'none', 'important');
+          m.appendChild(t);
+        }
+      }
     }
-    setInterval(fixNudge, 1200);
-    fixNudge();
+    setInterval(dock, 1200);
+    dock();
   })();
 
   window.B1_TEST = { open: openTest, build: buildTest, bank: BANK, read: READ, listen: LISTEN, passKey: PASS_KEY };
